@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Configuration status="debug">
+    <Appenders>
+        <Console name="console">
+            <PatternLayout pattern="%-5p %d{yyyy-MM-dd HH:mm:ss}[%l] - %m %n"/>
+        </Console>
+        <RollingFile name="rollingFile"
+                     fileName="c:/Users/user/bootlog2/boot-log.log"
+                     filePattern="c:/Users/user/bootlog/bootlog-%d{yyyy-MM-dd}.log">
+            <PatternLayout pattern="%-5p %d{yyyy-MM-dd HH:mm:ss}[%l] - %m %n"/>
+            <Policies>
+                <!--하루에 한개-->
+                <TimeBasedTriggeringPolicy interval="1"/>
+            </Policies>
+        </RollingFile>
+    </Appenders>
+    <Loggers>
+        <!--출력대상과 출력 leve을 설정-->
+        <Logger name="com.bs.basicboot" level="debug">
+            <AppenderRef ref="rollingFile"/>
+        </Logger>
+        <Logger name="org.springframework.context" level="INFO"/>
+        <Logger name="org.springframework.core" level="INFO"/>
+        <Logger name="org.springframework.web" level="INFO"/>
+        <Logger name="org.springframework.beans" level="INFO"/>
+        <!--최상위 로거로 자식로그가 내용을 상속받음-->
+        <Root level="INFO">
+            <AppenderRef ref="console"/>
+        </Root>
+    </Loggers>
+</Configuration>

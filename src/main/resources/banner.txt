@@ -1,0 +1,5 @@
+ __   __           __        ___
+|__) /__`    |    /  \ \  / |__
+|__) .__/    |___ \__/  \/  |___
+application name : ${spring.application.name}
+springboot : ${spring-boot.version}
